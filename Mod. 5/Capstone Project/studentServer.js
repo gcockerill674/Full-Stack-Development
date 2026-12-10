@@ -3,7 +3,26 @@ const express = require('express');
 const mysql = require('mysql2/promise');
 
 const app = express();
-app.use(express.json());
+const allowedOrigins = new Set(
+    (process.env.CORS_ORIGINS || 'http://localhost:5500,http://127.0.0.1:5500')
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean)
+);
+app.use((req, res, next) => {
+    const origin = req.get('Origin');
+    if (origin && allowedOrigins.has(origin)) {
+        res.set('Access-Control-Allow-Origin', origin);
+        res.vary('Origin');
+    }
+    if (req.method === 'OPTIONS') {
+        res.set('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+        res.set('Access-Control-Allow-Headers', 'Content-Type');
+        return res.sendStatus(204);
+    }
+    next();
+});
+app.use(express.json({ limit: '10kb' }));
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST || 'localhost',
@@ -18,8 +37,8 @@ const pool = mysql.createPool({
 const studentSchema = Joi.object({
     "first-name": Joi.string().trim().min(1).max(255).required(),
     "last-name": Joi.string().trim().min(1).max(255).required(),
-    "email": Joi.string().trim().min(1).max(255),
-});
+    "email": Joi.string().trim().email().max(255),
+}).unknown(false);
 
 app.get('/', (req, res) => {
     res.send('Welcome to the registration API');
@@ -67,13 +86,13 @@ app.post('/api/students', async (req, res) => {
     try {
         const [result] = await pool.execute(
             'INSERT INTO students (`first-name`, `last-name`, email) VALUES (?, ?, ?)',
-            [value["first-name"], value["last-name"], value["email"]]
+            [value["first-name"], value["last-name"], value["email"] || null]
         );
         res.status(201).send({
             ID: result.insertId,
             "first-name": value["first-name"],
             "last-name": value["last-name"],
-            "email": value["email"],
+            "email": value["email"] || null,
         });
     } catch (error) {
         console.error('Error inserting student:', error);

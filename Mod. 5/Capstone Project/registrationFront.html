@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f4ef">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' http://localhost:3200 http://localhost:3201; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Registration Directory</title>
   <link rel="stylesheet" href="registration.css">
   <script src="registrationJS.js" defer></script>
@@ -21,14 +22,15 @@
         <div class="card-heading">
           <div>
             <p class="card-label">DIRECTORY 01</p>
-            <h2>New registrations</h2>
+            <h2>Students</h2>
           </div>
-          <span class="record-count">02 records</span>
+          <span class="record-count" id="student-count">0 records</span>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
+                <th scope="col">ID</th>
                 <th scope="col">First name</th>
                 <th scope="col">Last name</th>
                 <th scope="col">Email</th>
@@ -40,20 +42,47 @@
             </tbody>
           </table>
         </div>
+        <form class="search-person-form" data-person-type="student">
+          <h3>Find a student by ID</h3>
+          <div class="search-controls">
+            <label for="student-search-id">ID</label>
+            <input id="student-search-id" name="id" type="number" min="1" step="1" required>
+            <button class="search-button" type="submit">Search</button>
+          </div>
+          <p class="search-result" id="student-search-result" role="status" aria-live="polite"></p>
+        </form>
+        <form class="add-person-form" data-person-type="student">
+          <h3>Add a student</h3>
+          <div class="form-fields">
+            <label>
+              First name
+              <input name="first-name" type="text" autocomplete="given-name" required>
+            </label>
+            <label>
+              Last name
+              <input name="last-name" type="text" autocomplete="family-name" required>
+            </label>
+            <label class="email-field">
+              Email
+              <input name="email" type="email" autocomplete="email">
+            </label>
+          </div>
+          <button class="add-button" type="submit">Add student</button>
+        </form>
       </article>
-
       <article class="directory-card">
         <div class="card-heading">
           <div>
             <p class="card-label">DIRECTORY 02</p>
-            <h2>Active members</h2>
+            <h2>Faculty</h2>
           </div>
-          <span class="record-count">02 records</span>
+          <span class="record-count" id="faculty-count">0 records</span>
         </div>
         <div class="table-scroll">
           <table>
             <thead>
               <tr>
+                <th scope="col">ID</th>
                 <th scope="col">First name</th>
                 <th scope="col">Last name</th>
                 <th scope="col">Email</th>
@@ -65,31 +94,33 @@
             </tbody>
           </table>
         </div>
-      </article>
-
-      <article class="directory-card">
-        <div class="card-heading">
-          <div>
-            <p class="card-label">DIRECTORY 03</p>
-            <h2>Recent additions</h2>
+        <form class="search-person-form" data-person-type="faculty">
+          <h3>Find a faculty member by ID</h3>
+          <div class="search-controls">
+            <label for="faculty-search-id">ID</label>
+            <input id="faculty-search-id" name="id" type="number" min="1" step="1" required>
+            <button class="search-button" type="submit">Search</button>
           </div>
-          <span class="record-count">02 records</span>
-        </div>
-        <div class="table-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">First name</th>
-                <th scope="col">Last name</th>
-                <th scope="col">Email</th>
-                <th scope="col">Update</th>
-                <th scope="col">Delete</th>
-              </tr>
-            </thead>
-            <tbody id="course-table">
-            </tbody>
-          </table>
-        </div>
+          <p class="search-result" id="faculty-search-result" role="status" aria-live="polite"></p>
+        </form>
+        <form class="add-person-form" data-person-type="faculty">
+          <h3>Add a faculty member</h3>
+          <div class="form-fields">
+            <label>
+              First name
+              <input name="first-name" type="text" autocomplete="given-name" required>
+            </label>
+            <label>
+              Last name
+              <input name="last-name" type="text" autocomplete="family-name" required>
+            </label>
+            <label class="email-field">
+              Email
+              <input name="email" type="email" autocomplete="email">
+            </label>
+          </div>
+          <button class="add-button" type="submit">Add faculty</button>
+        </form>
       </article>
     </section>
   </main>
